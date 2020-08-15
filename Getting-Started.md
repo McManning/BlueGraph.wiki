@@ -1,3 +1,7 @@
+# Basic Terminology
+
+TODO
+
 # Creating a Graph Asset
 
 All graph assets are ScriptableObjects inherited from `BlueGraph.Graph` and have a way to be instantiated from within Unity - e.g. through `[CreateAssetMenu]`.
@@ -83,3 +87,7 @@ By default `[Input]` fields that are public have their values directly editable 
 Other nodes that are connected to an output port will execute that node's `OnRequestValue`, typically through `GetInputValue`. This method contains the bulk of your implementation logic for your node.
 
 Use `GetInputValue()` to retrieve the value of one of your input ports from its connection(s). If there are no connections to that input it will fallback to the value in the second argument - which is typically the associated field that we expose in the editor.
+
+# Interacting with the Canvas
+
+TODO
