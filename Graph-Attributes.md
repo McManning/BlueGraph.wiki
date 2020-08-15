@@ -1,6 +1,6 @@
 ## [IncludeTags] Attribute
 
-If included on a Graph, only nodes with `[Tags]` that intersect the list of tags declared in `[IncludeTags]` will be allowed on the graph. 
+If you add `[IncludeTags]` to a graph, only nodes with one or more `[Tags]` matching the include list will be allowed on the graph.
 
 ```cs
 [IncludeTags("Heightmap", "Terrain", "Logic")]
