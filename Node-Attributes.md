@@ -31,9 +31,7 @@ public class NewPerlinHeightmap : Node
 
 ## [Input] Attribute
 
-Fields with the [Output] attribute will add a port that can accept one or more input connections from other nodes. You can then access that port via `Node.GetPort(portName)` or `Node.GetInputValue(portName)`. 
-
-Fields with the `[Input]` attribute add an input port with the same name and type as the field. 
+Fields with the `[Input]` attribute will add a port that can accept one or more input connections from other nodes. You can then access that port via `Node.GetPort(portName)` or `Node.GetInputValue(portName)`. 
 
 When the field is `public` the appropriate UIElement editors are added to the node's view in the canvas to allow you to set a constant value from directly within the editor.
 
@@ -58,7 +56,7 @@ The attribute contains a number of optional fields that you can use to control t
 |Field|Description|
 |---|---|
 |name|Display name of the output slot. If not supplied, this will default to the field name
-|multiple|Can this output go to multiple inputs at once (defaults to false)
+|multiple|Can this output go to multiple inputs at once (defaults to true)
 
 ## [Editable] Attribute
 
