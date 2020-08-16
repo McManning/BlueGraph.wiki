@@ -14,7 +14,7 @@ You can use the `[Node]` attribute without setting any fields and use all the de
 
 ## [Tags] Attribute
 
-You can use the optional `[Tags]` attribute on a node to add one or more tags to assist in organization. When defining a Graph asset, you can use a `[IncludeTags]` attribute on the Graph to only allow a subset of nodes to be added to that graph.
+You can use the optional `[Tags]` attribute on a node to add one or more tags to assist in organization. When defining a Graph asset, you can use a [`[IncludeTags]`](https://github.com/McManning/BlueGraph/wiki/Graph-Attributes#includetags-attribute) attribute on the Graph to only allow a subset of nodes to be added to that graph.
 
 ```cs
 [Node(path = "Heightmap/Factory")]
