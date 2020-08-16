@@ -94,9 +94,9 @@ public class MultiplyFloats : Node
 
     public override object OnRequestValue(Port port)
     {
-        float a = GetInputValue("A", this.a);
-        float b = GetInputValue("B", this.b);
-        return a * b;
+        float inA = GetInputValue("a", a);
+        float inB = GetInputValue("b", b);
+        return inA * inB;
     }
 }
 ```
