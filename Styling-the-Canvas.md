@@ -39,4 +39,8 @@ And then in your `Resources/Styles/MyCanvasView.uss` you can add overrides to Bl
 }
 ```
 
+The above will give you a rather hideous fall theme:
+
+TODO: Upload bg-fall.png.
+
 For a full list of variables that you can override see the `BlueGraphVariables.uss` file in this project.
