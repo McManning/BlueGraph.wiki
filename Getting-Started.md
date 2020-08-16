@@ -101,17 +101,40 @@ public class MultiplyFloats : Node
 }
 ```
 
-The `[Node]` attribute helps the editor find and configure available nodes for a Graph. You can control how the node is organized in the search window by specifying a slash-delimited `path` argument. 
+## Configuring with Attributes
 
-By specifying an `[Input]` or `[Output]` attribute you expose these fields as ports that can accept connections from other nodes with compatible ports. 
+The `[Node]` attribute helps the editor find and automatically setup nodes for a Graph. You can control how the node is organized in the search window by specifying a slash-delimited `path` argument.
 
-By default `[Input]` fields that are public have their values directly editable while working in the canvas. These values can be used as fallbacks for when no connections are made to the associated input port.
+By adding an `[Input]` or `[Output]` attribute to fields you expose ports that can accept connections from other nodes automatically named and typed the same as the field. These ports can accept compatible connections from the ports of other nodes. 
 
-Other nodes that are connected to an output port will execute that node's `OnRequestValue`, typically through `GetInputValue`. This method contains the bulk of your implementation logic for your node.
+In addition, `[Input]` fields that are public have their values directly editable while working in the canvas. These values can be used as fallback constants for when no connections are made to their associated input port.
 
-Use `GetInputValue()` to retrieve the value of one of your input ports from its connection(s). If there are no connections to that input it will fallback to the value in the second argument - which is typically the associated field that we expose in the editor.
+For more information on all the attributes available to nodes check out [Node Attributes](https://github.com/McManning/BlueGraph/wiki/Node-Attributes).
 
-For more information on attributes available to nodes, check out [Node Attributes](https://github.com/McManning/BlueGraph/wiki/Node-Attributes).
+## Generating Output Values
+
+Nodes that are connected to an output port will execute that node's `OnRequestValue` with the connected port. This method must be implemented on every node and contains the bulk of your implementation. The return value from `OnRequestValue` will be passed to the inputs of other nodes and used by those nodes for their own `OnRequestValue` implementations. 
+
+If your node has multiple output ports, you will want to conditionally run logic based on which port is being requested:
+
+```cs
+public override void OnRequestValue(Port port)
+{
+    // Each port is named the same as the field
+    switch (port.name) {
+        case "x":
+            // Logic for output port x
+        case "y":
+            // Logic for output port y
+    }
+}
+```
+
+Note that if an output port is connected to multiple inputs the `OnRequestValue` method may be called for each input that wishes to read the value at the connection. BlueGraph does not perform of any sort of memoization of output values.
+
+## Reading Input Values
+
+Use `GetInputValue()` to retrieve the value of one of your input ports from its connection. The `OnRequestValue` method of the connected node will be called, and the return value passed back. If there is no connection to that input it will fallback to the value in the second argument - which is typically the associated field that we expose in the editor.
 
 For information on methods available, see [Node Methods](https://github.com/McManning/BlueGraph/wiki/Node-Methods).
 
