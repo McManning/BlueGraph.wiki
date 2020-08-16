@@ -39,6 +39,8 @@ public class ExampleGraph : Graph
 }
 ```
 
+## Using a Graph
+
 At a bare minimum you do not need to add anything to the body of the graph class. But based on your use case, you'll want to add methods for executing or retrieving output values from nodes. 
 
 For example, let's say you have a graph that procedurally generates a Texture2D through a series of nodes. At the end of your graph (that all other nodes eventually feed into as inputs) you have an `OutputTextureNode`. You might then want to add a method like the following:
@@ -74,7 +76,7 @@ public class ApplyProceduralTexture : MonoBehaviour
 }
 ```
 
-Some class attributes are available to Graphs. Check out [Graph Attributes](https://github.com/McManning/BlueGraph/wiki/Graph-Attributes) for more information.
+Some optional class attributes are available to Graphs. Check out [Graph Attributes](https://github.com/McManning/BlueGraph/wiki/Graph-Attributes) for more information.
 
 # Creating a Basic Node
 
@@ -109,7 +111,7 @@ Other nodes that are connected to an output port will execute that node's `OnReq
 
 Use `GetInputValue()` to retrieve the value of one of your input ports from its connection(s). If there are no connections to that input it will fallback to the value in the second argument - which is typically the associated field that we expose in the editor.
 
-For more information on atttributes available to nodes, check out [Node Attributes](https://github.com/McManning/BlueGraph/wiki/Node-Attributes).
+For more information on attributes available to nodes, check out [Node Attributes](https://github.com/McManning/BlueGraph/wiki/Node-Attributes).
 
 For information on methods available, see [Node Methods](https://github.com/McManning/BlueGraph/wiki/Node-Methods).
 
