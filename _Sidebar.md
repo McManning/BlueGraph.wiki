@@ -13,7 +13,7 @@
 * [Creating Custom NodeViews](https://github.com/McManning/BlueGraph/wiki/Creating-Custom-NodeViews)
 * [Creating Custom Search Providers](https://github.com/McManning/BlueGraph/wiki/Creating-Custom-Search-Providers)
 
-### Misc
+### Miscellaneous
 
 * [Common Design Patterns](https://github.com/McManning/BlueGraph/wiki/Common-Design-Patterns)
 * [Modifying a Graph at Runtime](https://github.com/McManning/BlueGraph/wiki/Modifying-a-Graph-at-Runtime)
