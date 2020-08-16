@@ -63,7 +63,7 @@ If you want to use the `[Input]` and `[Output]` attributes and you can guarantee
 [IncludeTags("Common")]
 public class ExecGraph : Graph
 {
-#ifdef UNITY_EDITOR
+#if UNITY_EDITOR
     void OnEnable()
     {
         if (GetNode<EntryPoint>() == null)
