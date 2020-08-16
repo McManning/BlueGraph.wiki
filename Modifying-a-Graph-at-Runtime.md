@@ -16,8 +16,7 @@ public class ExecGraph : Graph
 {
     void OnEnable()
     {
-        var node = GetNode<EntryPoint>();
-        if (node == null)
+        if (GetNode<EntryPoint>() == null)
         {
             AddNode(new EntryPoint());
         }
