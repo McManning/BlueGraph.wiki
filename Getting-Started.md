@@ -1,6 +1,26 @@
-# Basic Terminology
+# Basic Architecture
 
-TODO
+## Runtime
+
+You have a ScriptableObject that inherits from `BlueGraph.Graph` and contains a collection of different node classes inheriting from `BlueGraph.Node`. 
+
+Each node contains input and output `BlueGraph.Port` instances that are connected by edges to the ports of other nodes on the same graph.
+
+Nodes are essentially units of work in a graph. For example, a graph that generates a procedural Terrain heightmap may have nodes for creating fBM or Perlin noise, nodes for blending multiple noises together, nodes for adding trees and other assets to the Terrain, etc. Another example may be an NPC dialog system where some nodes represent blocks of conversation text, and other nodes represent the conditions that can trigger this text to be displayed. 
+
+A graph is saved to a single asset file in your project. This contains all the information about each node's stored field values and connection states to other nodes. 
+
+For most use cases, nodes and edges are typically modified from within the Canvas editor and the structure of the graph is treated as read-only during runtime.
+
+## Editor
+
+Editing a graph is done within a `CanvasView` contained inside a `GraphEditorWindow`.
+
+Each node on the graph has an associated `NodeView`, either the standard view or a custom view defined by an attribute on the node's class. The NodeView is responsible for rendering a child `PortView` element per port and any additional editable controls.
+
+Edges connecting nodes are colored to represent the type of data being passed through that edge (e.g. a connection between two float ports will be a different color than the connection between two string ports). 
+
+Within the editor, you may only connect two ports that are data-compatible. For example, an int output could connect to a float input because these can be safely cast. But you could not connect a string output to a float input without adding a custom node to safely handle that conversion for you. 
 
 # Creating a Graph Asset
 
@@ -90,4 +110,6 @@ Use `GetInputValue()` to retrieve the value of one of your input ports from its 
 
 # Interacting with the Canvas
 
-TODO
+Once you have a Graph and a set of nodes to work with, you can create an instance of your Graph and start working in the editor. 
+
+See [Working With the Canvas](/McManning/BlueGraph/wiki/Working-with-the-Canvas) for the basics.
