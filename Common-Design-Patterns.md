@@ -11,3 +11,5 @@ Check out [Adding Nodes Outside of the Canvas](https://github.com/McManning/Blue
 If you want to add IMGUI content (such as a scene preview) to a node, you will need to add a container wrapper to listen to IMGUI draw events.
 
 TODO: Summarize MeshPreviewNodeView.cs
+
+TODO: Move to Creating a NodeView page?
