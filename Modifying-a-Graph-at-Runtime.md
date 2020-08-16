@@ -48,10 +48,49 @@ public class EntryPoint : ExecNode
             type = typeof(float),
         });
     }
+    
+    ...
 }
 ```
 
-We've also ensured the node cannot be deleted and is hidden by not including its tags in the Graph's `[IncludedTags]` to ensure the designer cannot remove or duplicate the entry point. 
+We've also ensured the node cannot be deleted and is hidden by not including its tags in the Graph's `[IncludedTags]` to ensure the designer cannot remove or duplicate the entry point.
+
+## Using NodeReflection
+
+If you want to use the `[Input]` and `[Output]` attributes and you can guarantee that your node instantiation happens only in the editor, then you could use our reflection tools to instantiate the node for you:
+
+```cs
+[IncludeTags("Common")]
+public class ExecGraph : Graph
+{
+#ifdef UNITY_EDITOR
+    void OnEnable()
+    {
+        if (GetNode<EntryPoint>() == null)
+        {
+            var node = NodeReflection.GetNodeType(typeof(EntryPoint)).CreateInstance();
+            AddNode(node);
+        }
+    }
+#endif
+}
+```
+
+Your `EntryPoint` can then just utilize the attributes for instantiation:
+
+```cs
+/// <summary>
+/// Node that represents an entry point into an ExecGraph.
+/// </summary>
+[Node(deletable = false)]
+[Tags("Hidden")]
+public class EntryPoint : ExecNode 
+{ 
+    [Output("Foo Bar")] public float foobar;
+
+    ...
+}
+```
 
 ## Modifying Edges Outside of the Canvas
 
