@@ -2,7 +2,7 @@ While typically you will want to use the canvas editor to modify a Graph, some u
 
 Also note that since the Graph is a ScriptableObject under the hood, you will need to follow all of Unity's rules for persisting ScriptableObject changes and any limitations that come from modifying SO's during runtime. 
 
-## Adding Nodes Outside of the Canvas
+# Adding Nodes Outside of the Canvas
 
 Sometimes you'll want to add a node automatically on creation of a Graph asset (e.g. an entry point or exit point node).
 
@@ -92,7 +92,7 @@ public class EntryPoint : ExecNode
 }
 ```
 
-## Modifying Edges Outside of the Canvas
+# Modifying Edges Outside of the Canvas
 
 Most edge operations on the canvas delegate to the Graph's `Graph.AddEdge()` and `Graph.RemoveEdge()` methods. Just make sure the canvas is not open while performing these operations, as the canvas does not automatically update if you make changes directly to the underlying graph asset.
 
