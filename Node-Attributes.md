@@ -31,7 +31,7 @@ public class NewPerlinHeightmap : Node
 
 ## [Input] Attribute
 
-Decorate a field as an input to expose a port that can accept one or more output connections from other nodes. You can then access that port via `Node.GetPort(portName)` or `Node.GetInputValue(portName)`. 
+Fields with the [Output] attribute will add a port that can accept one or more input connections from other nodes. You can then access that port via `Node.GetPort(portName)` or `Node.GetInputValue(portName)`. 
 
 Fields with the `[Input]` attribute add an input port with the same name and type as the field. 
 
