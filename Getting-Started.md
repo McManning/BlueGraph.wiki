@@ -74,6 +74,7 @@ public class ApplyProceduralTexture : MonoBehaviour
 }
 ```
 
+Some class attributes are available to Graphs. Check out [Graph Attributes](https://github.com/McManning/BlueGraph/wiki/Graph-Attributes) for more information.
 
 # Creating a Basic Node
 
@@ -108,8 +109,12 @@ Other nodes that are connected to an output port will execute that node's `OnReq
 
 Use `GetInputValue()` to retrieve the value of one of your input ports from its connection(s). If there are no connections to that input it will fallback to the value in the second argument - which is typically the associated field that we expose in the editor.
 
+For more information on atttributes available to nodes, check out [Node Attributes](https://github.com/McManning/BlueGraph/wiki/Node-Attributes).
+
+For information on methods available, see [Node Methods](https://github.com/McManning/BlueGraph/wiki/Node-Methods).
+
 # Interacting with the Canvas
 
 Once you have a Graph and a set of nodes to work with, you can create an instance of your Graph and start working in the editor. 
 
-See [Working With the Canvas](/McManning/BlueGraph/wiki/Working-with-the-Canvas) for the basics.
+See [Working With the Canvas](https://github.com/McManning/BlueGraph/wiki/Working-with-the-Canvas) for the basics.
