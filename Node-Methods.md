@@ -12,7 +12,7 @@ float a = GetInputValue("a", this.a);
 If you have multiple output ports, you will want to conditionally run logic per port:
 
 ```cs
-public override void OnRequestValue(Port port)
+public override object OnRequestValue(Port port)
 {
     switch (port.Name) {
         case "b":
