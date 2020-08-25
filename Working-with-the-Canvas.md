@@ -1,4 +1,4 @@
-In the inspector for your graph asset there is an "Edit Graph" button that will open up the Canvas in a new window. Here is where you (or your designer) will add and remove nodes from a graph, make edges between nodes, and set values in editable fields on each node instance.
+Double click on a graph asset in your project to open the Canvas window. Here is where you (or your designer) will add and remove nodes from a graph, make edges between nodes, and set values in editable fields on each node instance.
 
 ## Mouse Controls
 
