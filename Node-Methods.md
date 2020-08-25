@@ -14,11 +14,11 @@ If you have multiple output ports, you will want to conditionally run logic per 
 ```cs
 public override void OnRequestValue(Port port)
 {
-    switch (port.name) {
-        case "x":
-            // Logic for output port x
-        case "y":
-            // Logic for output port y
+    switch (port.Name) {
+        case "b":
+            // Logic for output port a
+        case "a":
+            // Logic for output port b
     }
 }
 ```
