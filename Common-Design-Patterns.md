@@ -1,4 +1,4 @@
-This is a collection of design patterns I've found useful while working with the framework.
+This is a collection of useful design patterns while working with the framework.
 
 ## Creating a Graph Asset with Default Nodes
 
