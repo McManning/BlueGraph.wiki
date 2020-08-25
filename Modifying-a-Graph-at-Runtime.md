@@ -4,39 +4,36 @@ Also note that since the Graph is a ScriptableObject under the hood, you will ne
 
 # Adding Nodes Outside of the Canvas
 
-Sometimes you'll want to add a node automatically on creation of a Graph asset (e.g. an entry point or exit point node).
+If you want to add nodes to a graph via `Graph.AddNode(new MyNode())` at runtime, there are a few caveats you need to watch out for.
 
-First, the `[Input]` and `[Output]` attributes of your node cannot be used to automatically add ports, as our reflection tools are not available outside of the Unity editor. Instead, you will need to manually add ports as part of the constructor for you node.
+The `[Input]` and `[Output]` attributes of your node cannot be used to automatically add `BlueGraph.Port` instances to the node, as our reflection tools are not available outside of the Unity Editor. Instead, you will need to manually add ports as part of the constructor for you node.
 
-For example, let's say we had a Graph that initializes with an `EntryPoint` node. We can ensure the node is created by adding a check to the `OnEnable` for that Graph asset:
+For example, let's say we had a Graph that adds a new `EntryPoint` node at runtime given some condition:
 
 ```cs
-[IncludeTags("Common")]
-public class ExecGraph : Graph
+public class MyGraph : Graph
 {
     void OnEnable()
     {
-        if (GetNode<EntryPoint>() == null)
+        if (SomeConditionHappens)
         {
-            AddNode(new EntryPoint());
+            AddNode(new MyRuntimeNode());
         }
     }
 }
 ```
 
-Next, you will need to set the name and call `AddPort` to the constructor for that node. Note that when nodes are later deserialized with the graph the constructor is skipped, so adding ports will only be done when you instantiate it via `new EntryPoint()`.
+You will need to set `Node.Name` and call `Node.AddPort` manually within that node's constructor. Note that when nodes are later deserialized with the graph the constructor is skipped, so adding ports will only be done when you instantiate it via `new EntryPoint()`.
 
 ```cs
 /// <summary>
-/// Node that represents an entry point into an ExecGraph.
+/// Node that gets added at runtime, and not through the editor
 /// </summary>
-[Node(deletable = false)]
-[Tags("Hidden")]
-public class EntryPoint : ExecNode 
+public class MyRuntimeNode : Node
 { 
-    public EntryPoint(): base()
+    public MyRuntimeNode(): base()
     {
-        // Since this node is created via `new` within an ExecGraph,
+        // Since this node is created via `new` within MyGraph,
         // we need to manually insert the expected ports/metadata 
         // that would be typically added via editor reflection.
         name = "Entry Point";
@@ -53,44 +50,6 @@ public class EntryPoint : ExecNode
 }
 ```
 
-We've also ensured the node cannot be deleted and is hidden by not including its tags in the Graph's `[IncludedTags]` to ensure the designer cannot remove or duplicate the entry point.
-
-## Using NodeReflection
-
-If you want to use the `[Input]` and `[Output]` attributes and you can guarantee that your node instantiation happens only in the editor, then you could use our reflection tools to instantiate the node for you:
-
-```cs
-[IncludeTags("Common")]
-public class ExecGraph : Graph
-{
-#if UNITY_EDITOR
-    void OnEnable()
-    {
-        if (GetNode<EntryPoint>() == null)
-        {
-            var node = NodeReflection.GetNodeType(typeof(EntryPoint)).CreateInstance();
-            AddNode(node);
-        }
-    }
-#endif
-}
-```
-
-Your `EntryPoint` can then just utilize the attributes for instantiation:
-
-```cs
-/// <summary>
-/// Node that represents an entry point into an ExecGraph.
-/// </summary>
-[Node(deletable = false)]
-[Tags("Hidden")]
-public class EntryPoint : ExecNode 
-{ 
-    [Output("Foo Bar")] public float foobar;
-
-    ...
-}
-```
 
 # Modifying Edges Outside of the Canvas
 
