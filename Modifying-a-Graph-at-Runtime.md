@@ -8,22 +8,19 @@ If you want to add nodes to a graph via `Graph.AddNode(new MyNode())` at runtime
 
 The `[Input]` and `[Output]` attributes on fields cannot be used to automatically add `BlueGraph.Port` instances to the node, as our reflection tools are not available outside of the Unity Editor. Instead, you will need to manually add ports as part of the constructor for you node.
 
-For example, let's say we had a Graph that adds a new `EntryPoint` node at runtime given some condition:
+For example, let's say we had a Graph that adds a new `MyRuntimeNode` node at runtime given some condition:
 
 ```cs
 public class MyGraph : Graph
 {
-    void OnEnable()
+    void OnSomeCondition()
     {
-        if (SomeConditionHappens)
-        {
-            AddNode(new MyRuntimeNode());
-        }
+        AddNode(new MyRuntimeNode());
     }
 }
 ```
 
-You will need to set `Node.Name` and call `Node.AddPort` manually within that node's constructor. Note that when nodes are later deserialized with the graph the constructor is skipped, so adding ports will only be done when you instantiate it via `new EntryPoint()`.
+You will need to set `Node.Name` and call `Node.AddPort` manually within that node's constructor: 
 
 ```cs
 /// <summary>
@@ -50,6 +47,7 @@ public class MyRuntimeNode : Node
 }
 ```
 
+>Note that when nodes are later deserialized with the graph the constructor is skipped, so adding ports will only be done when you instantiate it via `new EntryPoint()`. 
 
 # Modifying Edges Outside of the Canvas
 
