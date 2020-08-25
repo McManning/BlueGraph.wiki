@@ -45,17 +45,10 @@ namespace BlueGraphSamples
     /// Displays a multiline editor for the text content.
     /// </summary>
     [CustomNodeView(typeof(Say))]
-    public class SayNodeView : DialogNodeView
+    public class SayNodeView : NodeView
     {
-        /// <summary>
-        /// Scroll view state for the IMGUI container
-        /// </summary>
-        Vector2 m_Scroll;
-
         protected override void OnInitialize()
         {
-            base.OnInitialize();
-
             // Setup a container to render IMGUI content in 
             var container = new IMGUIContainer(OnGUI);
             extensionContainer.Add(container);
@@ -65,27 +58,9 @@ namespace BlueGraphSamples
             RefreshExpandedState();
         }
         
-        Vector2 scroll;
-
         void OnGUI()
         {
-            var say = target as Say;
-
-            scroll = EditorGUILayout.BeginScrollView(scroll);
-
-            var style = new GUIStyle(EditorStyles.textArea)
-            {
-                wordWrap = true
-            };
-
-            say.text = EditorGUILayout.TextArea(
-                say.text, 
-                style,
-                GUILayout.Height(60),
-                GUILayout.MaxWidth(250)
-            );
-
-            EditorGUILayout.EndScrollView();
+            // Call your EditorGUILayout methods here.
         }
     }
 }
