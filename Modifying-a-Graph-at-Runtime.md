@@ -6,7 +6,7 @@ Also note that since the Graph is a ScriptableObject under the hood, you will ne
 
 If you want to add nodes to a graph via `Graph.AddNode(new MyNode())` at runtime, there are a few caveats you need to watch out for.
 
-The `[Input]` and `[Output]` attributes of your node cannot be used to automatically add `BlueGraph.Port` instances to the node, as our reflection tools are not available outside of the Unity Editor. Instead, you will need to manually add ports as part of the constructor for you node.
+The `[Input]` and `[Output]` attributes on fields cannot be used to automatically add `BlueGraph.Port` instances to the node, as our reflection tools are not available outside of the Unity Editor. Instead, you will need to manually add ports as part of the constructor for you node.
 
 For example, let's say we had a Graph that adds a new `EntryPoint` node at runtime given some condition:
 
