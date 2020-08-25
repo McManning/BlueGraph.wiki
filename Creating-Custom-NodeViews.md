@@ -1,4 +1,4 @@
-Each node on the graph is rendered with a default `BlueGraph.Editor.NodeView` UI Element. But you can specify your own custom view for a given type of node.
+Each node on the graph is rendered with a default `BlueGraph.Editor.NodeView` UI Element. You can override this with your own custom view for a given type of node.
 
 In an Editor folder add a file for the new view:
 
