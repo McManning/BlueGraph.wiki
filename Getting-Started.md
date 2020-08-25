@@ -140,6 +140,6 @@ For information on methods available, see [Node Methods](https://github.com/McMa
 
 # Interacting with the Canvas
 
-Once you have a Graph and a set of nodes to work with, you can create an instance of your Graph and start working in the editor. 
+Once you have a Graph and a set of nodes to work with you can create an instance of your Graph and start working in the editor. 
 
 See [Working With the Canvas](https://github.com/McManning/BlueGraph/wiki/Working-with-the-Canvas) for the basics.
