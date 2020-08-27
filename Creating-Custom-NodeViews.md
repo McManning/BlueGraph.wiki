@@ -17,7 +17,7 @@ class BlendNodeView : NodeView
         AddToClassList("blend-node-view");
 
         // You can get the target Node instance
-        var blendNode = target as BlendNode;
+        var blendNode = Target as BlendNode;
     }
 }
 ```
