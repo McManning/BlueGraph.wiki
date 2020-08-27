@@ -33,13 +33,13 @@ public class MyRuntimeNode : Node
         // Since this node is created via `new` within MyGraph,
         // we need to manually insert the expected ports/metadata 
         // that would be typically added via editor reflection.
-        name = "Entry Point";
+        Name = "Entry Point";
 
         AddPort(new Port
         {
-            name = "Foo Bar",
-            direction = PortDirection.Output,
-            type = typeof(float),
+            Name = "Foo Bar",
+            Direction = PortDirection.Output,
+            Type = typeof(float),
         });
     }
     
