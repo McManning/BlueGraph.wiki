@@ -7,17 +7,17 @@ You can use the `[Node]` attribute without setting any fields and use all the de
 
 |Field|Description|
 |---|---|
-|name|Display name of the node. If not supplied, this will be inferred based on the class name.
-|help|Tooltip help content displayed for the node
-|path|Slash-delimited directory path to categorize this node in the search window.
-|deletable|Can this node be deleted from the graph (defaults to true)
+|Name|Display name of the node. If not supplied, this will be inferred based on the class name.
+|Help|Tooltip help content displayed for the node
+|Path|Slash-delimited directory path to categorize this node in the search window.
+|Deletable|Can this node be deleted from the graph (defaults to true)
 
 ## [Tags] Attribute
 
 You can use the optional `[Tags]` attribute on a node to add one or more tags to assist in organization. When defining a Graph asset, you can use a [`[IncludeTags]`](https://github.com/McManning/BlueGraph/wiki/Graph-Attributes#includetags-attribute) attribute on the Graph to only allow a subset of nodes to be added to that graph.
 
 ```cs
-[Node(path = "Heightmap/Factory")]
+[Node(Path = "Heightmap/Factory")]
 [Tags("Heightmap", "World Gen", "Experimental")]
 public class NewPerlinHeightmap : Node
 {
@@ -41,9 +41,9 @@ The attribute contains a number of optional fields that you can use to control t
 
 |Field|Description|
 |---|---|
-|name|Display name of the input slot. If not supplied, this will default to the field name
-|multiple|Can this input accept multiple outputs at once (defaults to false)
-|editable|Can the associated field be directly modified when there are no connections (defaults to true)
+|Name|Display name of the input slot. If not supplied, this will default to the field name
+|Multiple|Can this input accept multiple outputs at once (defaults to false)
+|Editable|Can the associated field be directly modified when there are no connections (defaults to true)
 
 ## [Output] Attribute
 
@@ -55,8 +55,8 @@ The attribute contains a number of optional fields that you can use to control t
 
 |Field|Description|
 |---|---|
-|name|Display name of the output slot. If not supplied, this will default to the field name
-|multiple|Can this output go to multiple inputs at once (defaults to true)
+|Name|Display name of the output slot. If not supplied, this will default to the field name
+|Multiple|Can this output go to multiple inputs at once (defaults to true)
 
 ## [Editable] Attribute
 
