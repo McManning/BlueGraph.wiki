@@ -1,4 +1,4 @@
-While typically you will want to use the canvas editor to modify a Graph, some use cases may require a Graph asset to be adjustable outside of the editor. Here are a basic list of tips, if your use case requires it. 
+While typically you will want to use the visual canvas to modify a Graph, some use cases may require a Graph asset to be adjustable outside of the editor. Here are a basic list of tips and pitfalls.
 
 Also note that since the Graph is a ScriptableObject under the hood, you will need to follow all of Unity's rules for persisting ScriptableObject changes and any limitations that come from modifying SO's during runtime. 
 
@@ -53,3 +53,4 @@ public class MyRuntimeNode : Node
 
 Most edge operations on the canvas delegate to the Graph's `Graph.AddEdge()` and `Graph.RemoveEdge()` methods. Just make sure the canvas is not open while performing these operations, as the canvas does not automatically update if you make changes directly to the underlying graph asset.
 
+Always make sure you add nodes to the graph *before* adding edges, and to use the Graph's methods for connecting nodes. This ensures the right events are fired.
