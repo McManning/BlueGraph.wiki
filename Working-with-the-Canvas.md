@@ -33,5 +33,9 @@ Typical undo / redo commands within Unity will work with the following actions:
 * Adding an edge between two nodes
 * Removing an edge between two nodes 
 
+## Context Menus
 
+The graph contains a right click context menu for adding/duplicating/manipulating nodes. 
+
+Each node also contain a context menu for manipulation, as well as shortcuts for opening the Node's script file in your editor. By adding the [[ContextMenu] attribute](https://github.com/McManning/BlueGraph/wiki/Node-Attributes#contextmenu-attribute) to a method in your node, you can add additional items to this menu. 
 
