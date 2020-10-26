@@ -1,4 +1,3 @@
-
 # Class Attributes
 
 ## [Node] Attribute
@@ -98,5 +97,30 @@ public class Blend : Node
 
         return result;
     }
+}
+```
+
+# Method Attributes
+
+## [ContextMenu] Attribute
+
+Use Unity's [[ContextMenu] attribute](https://docs.unity3d.com/ScriptReference/ContextMenu.html) on a non-static method in a node to add a menu item to the node's context menu that executes the function when selected.
+
+```cs# ## 
+[Node(Path = "Dialog")]
+[Tags("Dialog")]
+public class Say : Node
+{
+    [Input("Name")] public string speakerName;
+    [Input("Portrait")] public Texture2D portrait;
+    [Input("Text")] public string text;
+
+    [ContextMenu("Do Something")]
+    void DoSomething()
+    {
+        Debug.Log("Perform operation for Node " + ID);
+    }
+    
+    ...
 }
 ```
