@@ -9,16 +9,16 @@ You can use the included reflection tooling to instantiate a node on your graph,
 ```cs
 public class MyGraph : Graph
 {
-#if UNITY_EDITOR
-    void OnEnable()
-    {
+    protected override void OnGraphEnable()
+    {   
+        #if UNITY_EDITOR
         if (GetNode<MyEntryPoint>() == null)
         {
             var node = NodeReflection.Instantiate<MyEntryPoint>();
             AddNode(node);
         }
+        #endif
     }
-#endif
 }
 ```
 
