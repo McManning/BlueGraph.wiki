@@ -106,7 +106,7 @@ public class Blend : Node
 
 Use Unity's [[ContextMenu] attribute](https://docs.unity3d.com/ScriptReference/ContextMenu.html) on a non-static method in a node to add a menu item to the node's context menu that executes the function when selected.
 
-```cs# ## 
+```cs
 [Node(Path = "Dialog")]
 [Tags("Dialog")]
 public class Say : Node
