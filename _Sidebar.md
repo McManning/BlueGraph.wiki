@@ -5,6 +5,7 @@
 
 * [Working with the Canvas](https://github.com/McManning/BlueGraph/wiki/Working-with-the-Canvas)
 * [Graph Attributes](https://github.com/McManning/BlueGraph/wiki/Graph-Attributes)
+* [Graph Methods](https://github.com/McManning/BlueGraph/wiki/Graph-Methods)
 * [Node Attributes](https://github.com/McManning/BlueGraph/wiki/Node-Attributes)
 * [Node Methods](https://github.com/McManning/BlueGraph/wiki/Node-Methods)
 
